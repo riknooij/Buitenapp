@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buiten</title>
+<meta name="theme-color" content="#bee2f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buiten">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#eaf3ee;--card:#fff;--ink:#173a2b;--soft:#4f6b5e;--line:#d3e2d9;--green:#2f7d4f;--deep:#1f553c;--sun:#ffc83d;--sky:#bee2f0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+main{max-width:480px;margin:auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+section{padding-top:calc(14px + env(safe-area-inset-top))}
+h1,h2,p{margin:0}h1{font-size:19px;text-align:center}h2{font-size:17px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.nav button{width:46px;height:46px;border:0;border-radius:50%;background:#fff9;font-size:24px;line-height:1}
+.nav button:disabled{opacity:.3;cursor:default}
+.hero{position:relative;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 0;background:var(--sky);overflow:hidden}
+.hero .nav{position:relative;z-index:2}
+.scene{position:relative;height:225px}
+.sun{position:absolute;left:50%;top:150px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:var(--sun);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.hero svg{position:absolute;left:-16px;bottom:-1px;width:calc(100% + 32px);height:90px}
+.big{position:absolute;inset:38px 0 auto;text-align:center;font-size:48px;font-weight:750;letter-spacing:-.02em;line-height:1.1;z-index:1}
+.big small{display:block;font-size:15px;font-weight:600;letter-spacing:0;margin-top:4px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{min-height:54px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:700}
+.quick button:first-child{background:#e3efe7;color:var(--ink)}
+.quick button:active{transform:scale(.96)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+label{display:block;font-size:14px;color:var(--soft)}
+input:not([type=file]){display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1.5px solid #83a08f;border-radius:12px;background:#fff;color:var(--ink);font-size:18px}
+input[aria-invalid=true]{border-color:#b3261e}
+.err{color:#a3211a;font-size:14px;margin-top:8px}.err:empty{display:none}
+.link{border:0;background:none;padding:10px 0;margin-top:4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--soft)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.muted{color:var(--soft);font-size:14px}
+.bar{position:relative;height:14px;border-radius:7px;background:#dbe9e0;margin:12px 0 10px}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--green)}
+.bar b{position:absolute;top:-4px;width:3px;height:22px;margin-left:-1px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
+.cal span{font-size:13px;color:var(--soft)}
+.cal button{min-width:0;height:54px;padding:3px 0;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:12px;line-height:1.3}
+.cal button b{display:block;font-size:13px}.cal button:disabled{opacity:.4;cursor:default}
+.cal .l0{background:#eef3f0}.cal .l1{background:#d3ead9}.cal .l2{background:#a5d4b1}.cal .l3{background:var(--deep);color:#fff}
+.cal .today{box-shadow:0 0 0 2px var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats b{display:block;font-size:21px}
+.seg{display:flex;background:#dbe9e0;border-radius:14px;padding:4px;margin-bottom:8px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:none}.seg [aria-pressed=true]{background:#fff;font-weight:700}
+.chart{display:block;overflow:visible;width:100%;touch-action:manipulation}.chart text{font-size:11px;fill:var(--soft)}
+.chart .hit{fill:transparent;cursor:pointer;outline-offset:-2px}
+.key{display:flex;gap:16px;font-size:13px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:6px;vertical-align:-1px}.key .g{height:0;border-top:2px dashed var(--ink);background:none;border-radius:0;width:18px;vertical-align:4px}
+.read{min-height:24px;margin:8px 0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 0 9px 6px;border-top:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{border:0;color:var(--soft)}
+summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:650}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btns button{min-height:50px;border:1.5px solid var(--green);background:#fff;border-radius:14px;font-weight:650}
+.tabs{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs div{max-width:480px;margin:auto;display:flex}
+.tabs button{flex:1;min-height:60px;border:0;background:none;color:var(--soft);border-top:4px solid transparent}
+.tabs [aria-current]{color:var(--ink);font-weight:750;border-color:var(--green)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:448px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:6}
+#toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="s-dag" style="padding-top:0">
+  <div class="hero">
+    <div class="nav"><button id="dPrev" aria-label="Vorige dag">‹</button><h1 id="dTitle"></h1><button id="dNext" aria-label="Volgende dag">›</button></div>
+    <div class="scene"><div class="sun" id="sun"></div><div class="big" aria-live="polite"><span id="dBig"></span><small id="dSub"></small></div>
+      <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#6fb07d" d="M0 45Q90-10 200 35T400 20V90H0z"/><path fill="#1f553c" d="M0 66Q120 30 230 62T400 52V90H0z"/></svg></div>
+  </div>
+  <div class="card">
+    <div class="quick"><button data-add="-15">−15 min</button><button data-add="15">+15 min</button><button data-add="30">+30 min</button><button data-add="60">+1 uur</button></div>
+    <div class="fields"><label>Uren<input id="inH" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>Minuten<input id="inM" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
+    <p class="err" id="dErr" role="alert"></p>
+    <button class="link" id="dClear">Dag leegmaken</button>
+  </div>
+  <div class="card" id="dMonth"></div>
+  <div class="card" id="dYear"></div>
+</section>
+<section id="s-kal" hidden>
+  <div class="nav"><button id="mPrev" aria-label="Vorige maand">‹</button><h1 id="mTitle"></h1><button id="mNext" aria-label="Volgende maand">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="card stats" id="mStats"></div>
+  <div class="card" id="mProg"></div>
+</section>
+<section id="s-voort" hidden>
+  <div class="seg" id="seg"><button data-r="week">Week</button><button data-r="maand">Maand</button><button data-r="jaar">Jaar</button></div>
+  <div class="nav"><button id="pPrev" aria-label="Vorige periode">‹</button><h1 id="pTitle"></h1><button id="pNext" aria-label="Volgende periode">›</button></div>
+  <div class="card"><div class="key"><span><i></i>Buiten</span><span id="keyGoal"><i class="g"></i>Doel</span></div><p class="read" id="read" aria-live="polite"></p><div id="chart"></div>
+    <details><summary>Bekijk als tabel</summary><table id="table"></table></details></div>
+  <div class="card" id="pProg"></div>
+  <div class="card stats" id="pStats"></div>
+  <div class="card"><h2>Instellingen</h2>
+    <div class="fields"><label>Doel per jaar (uren)<input id="setGoal" type="text" inputmode="numeric" maxlength="4"></label><label>Doel telt vanaf<input id="setStart" type="date"></label></div>
+    <p class="err" id="setErr" role="alert"></p>
+    <h2 style="margin-top:20px">Back-up</h2><p class="muted">Alles staat alleen op deze telefoon. Bewaar af en toe een back-up.</p>
+    <div class="btns"><button id="exp">Opslaan</button><button id="imp">Terugzetten</button></div><input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</section>
+</main>
+<nav class="tabs" aria-label="Hoofdmenu"><div><button data-tab="dag">Invullen</button><button data-tab="kal">Kalender</button><button data-tab="voort">Voortgang</button></div></nav>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="logic.js"></script>
+<script>
+const $ = id => document.getElementById(id), KEY = 'buiten-v1';
+const MON = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const DAY = ['ma','di','wo','do','vr','za','zo'];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const today = () => { const d = new Date(); return L.key(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+const wd = k => (new Date(k + 'T12:00:00Z').getUTCDay() + 6) % 7;
+const hrs = m => { const r = Math.round(m / 6) / 10; return r.toLocaleString('nl-NL'); };
+
+let data = { entries: {}, settings: L.cleanSettings() };
+function load() {
+  const raw = localStorage.getItem(KEY);
+  if (raw) try { data = L.parseBackup(raw); } catch { localStorage.setItem(KEY + '-beschadigd', raw); toast('De opgeslagen gegevens zijn onleesbaar. Zet een back-up terug.'); }
+}
+const dump = () => JSON.stringify({ app: 'buiten', entries: data.entries, settings: data.settings });
+function save() {
+  try { localStorage.setItem(KEY, dump()); return true; }
+  catch { toast('Opslaan is niet gelukt. Maak een back-up en probeer het opnieuw.'); return false; }
+}
+let toastT;
+function toast(msg, label, fn) {
+  const t = $('toast'), b = t.lastElementChild; t.firstElementChild.textContent = msg;
+  b.hidden = !label; b.textContent = label || ''; b.onclick = () => { t.hidden = true; fn(); };
+  t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 6000);
+}
+
+let now = today(), tab = 'dag', day = now, month = now.slice(0, 7), range = 'maand', anchor = now;
+const monthSpan = ym => { const [y, m] = ym.split('-').map(Number); return [L.key(y, m, 1), L.key(y, m, L.dim(y, m))]; };
+const shiftMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number), i = y * 12 + m - 1 + n; return Math.floor(i / 12) + '-' + L.pad(i % 12 + 1); };
+const monthName = ym => MON[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4);
+
+function progHTML(title, from, to) {
+  const s = data.settings;
+  if (to < s.start) return `<h2>${title}</h2><p class="muted" style="margin-top:6px">Je doel telt vanaf ${longDate(s.start)}. Uren van daarvoor worden wel bewaard.</p>`;
+  const p = L.progress(data.entries, s, from, to, now), pct = v => Math.min(100, v / p.goal * 100);
+  let line = 'Nog niet begonnen';
+  if (p.expected > 0) line = Math.abs(p.diff) < 1 ? 'Precies op schema' : `<b>${L.fmt(p.diff)}</b> ${p.diff > 0 ? 'voor' : 'achter'} op schema`;
+  if (p.done >= p.goal) line = '<b>Doel gehaald!</b>';
+  const need = p.perDay > 0 ? `<p class="muted">Nog ${p.daysLeft} ${p.daysLeft === 1 ? 'dag' : 'dagen'}, gemiddeld ${L.fmt(p.perDay)} per dag nodig</p>` : '';
+  return `<div class="row"><h2>${title}</h2><span>${hrs(p.done)} van ${hrs(p.goal)} uur</span></div>
+    <div class="bar" role="img" aria-label="${Math.round(p.done / p.goal * 100)}% van het doel"><i style="width:${pct(p.done)}%"></i>${p.expected > 0 && p.expected < p.goal ? `<b style="left:${pct(p.expected)}%"></b>` : ''}</div>
+    <p>${line}</p>${need}${p.expected > 0 && p.expected < p.goal ? '<p class="muted">Het streepje is waar je nu zou moeten zijn.</p>' : ''}`;
+}
+const longDate = k => { const [y, m, d] = L.parts(k); return `${d} ${MON[m - 1]} ${y}`; };
+function statsHTML(from, to) {
+  const s = L.sum(data.entries, from, to);
+  return `<div><span class="muted">Totaal</span><b>${L.fmt(s.total)}</b></div><div><span class="muted">Gemiddeld per dag</span><b>${s.avg === null ? '–' : L.fmt(s.avg)}</b><span class="muted">${s.filled} ${s.filled === 1 ? 'dag' : 'dagen'} ingevuld</span></div>`;
+}
+
+function renderDay(keepInputs) {
+  const v = data.entries[day], [y, m, d] = L.parts(day);
+  const names = ['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+  $('dTitle').textContent = day === now ? 'Vandaag' : day === L.addDays(now, -1) ? 'Gisteren' : `${names[wd(day)]} ${d} ${MON[m - 1]}${y !== +now.slice(0, 4) ? ' ' + y : ''}`;
+  $('dNext').disabled = day >= now;
+  $('dBig').textContent = v === undefined ? 'Nog leeg' : L.fmt(v);
+  const target = data.settings.goalHours * 60 / L.diy(y);
+  $('dSub').textContent = v === undefined ? 'Hoe lang was je buiten?' : `buiten, gemiddeld doel is ${L.fmt(target)}`;
+  $('sun').style.transform = `translateY(${-140 * Math.min(1, (v || 0) / target)}px)`;
+  if (!keepInputs) { $('inH').value = v === undefined ? '' : Math.floor(v / 60); $('inM').value = v === undefined ? '' : v % 60; setErr(''); }
+  $('dClear').hidden = v === undefined;
+  const ym = day.slice(0, 7);
+  $('dMonth').innerHTML = progHTML(cap(MON[m - 1]), ...monthSpan(ym));
+  $('dYear').innerHTML = progHTML('Heel ' + y, y + '-01-01', y + '-12-31');
+}
+function setErr(t) { $('dErr').textContent = t; for (const i of ['inH', 'inM']) $(i).setAttribute('aria-invalid', !!t); }
+function setDay(k, v) { if (v === undefined) delete data.entries[k]; else data.entries[k] = v; return save(); }
+function onType() {
+  const h = $('inH').value.trim(), m = $('inM').value.trim();
+  if (!h && !m) { setErr(''); setDay(day, undefined); return renderDay(true); }
+  if (!/^\d*$/.test(h + m)) return setErr('Vul alleen hele getallen in. Dit is nog niet opgeslagen.');
+  if (+m > 59) return setErr('Minuten gaan van 0 tot en met 59. Dit is nog niet opgeslagen.');
+  const t = +h * 60 + +m;
+  if (t > 1440) return setErr('Een dag heeft maximaal 24 uur. Dit is nog niet opgeslagen.');
+  setErr(''); setDay(day, t); renderDay(true);
+}
+
+function renderCal() {
+  const [from, to] = monthSpan(month), target = data.settings.goalHours * 60 / L.diy(+month.slice(0, 4));
+  $('mTitle').textContent = cap(monthName(month)); $('mNext').disabled = month >= now.slice(0, 7);
+  let h = DAY.map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(wd(from));
+  for (let k = from; k <= to; k = L.addDays(k, 1)) {
+    const v = data.entries[k], lvl = v === undefined ? '' : v === 0 ? 'l0' : v < target / 2 ? 'l1' : v < target ? 'l2' : 'l3';
+    h += `<button class="${lvl}${k === now ? ' today' : ''}" data-day="${k}" ${k > now ? 'disabled' : ''} aria-label="${longDate(k)}, ${v === undefined ? 'niet ingevuld' : L.fmt(v)}">${+k.slice(8)}<b>${v === undefined ? '&nbsp;' : Math.floor(v / 60) + ':' + L.pad(v % 60)}</b></button>`;
+  }
+  $('cal').innerHTML = h; $('mStats').innerHTML = statsHTML(from, to); $('mProg').innerHTML = progHTML('Maanddoel', from, to);
+}
+
+function span() {
+  if (range === 'week') { const a = L.weekStart(anchor); return [a, L.addDays(a, 6)]; }
+  if (range === 'maand') return monthSpan(anchor.slice(0, 7));
+  const y = anchor.slice(0, 4); return [y + '-01-01', y + '-12-31'];
+}
+function renderProg() {
+  const [from, to] = span(), y = +from.slice(0, 4), bars = [];
+  for (const b of $('seg').children) b.setAttribute('aria-pressed', b.dataset.r === range);
+  const short = k => +k.slice(8) + ' ' + MON[+k.slice(5, 7) - 1].slice(0, 3);
+  $('pTitle').textContent = range === 'week' ? `${short(from)} t/m ${short(to)} ${to.slice(0, 4)}` : range === 'maand' ? cap(monthName(from.slice(0, 7))) : y;
+  $('pNext').disabled = to >= now;
+  if (range === 'jaar') for (let m = 1; m <= 12; m++) {
+    const [a, b] = monthSpan(y + '-' + L.pad(m)), s = L.sum(data.entries, a, b);
+    bars.push({ lab: MON[m - 1][0].toUpperCase(), name: cap(MON[m - 1]), v: s.filled ? s.total : undefined, g: L.goal(data.settings, a, b) });
+  } else for (let k = from; k <= to; k = L.addDays(k, 1)) {
+    const d = +k.slice(8);
+    bars.push({ lab: range === 'week' ? DAY[wd(k)] : d === 1 || d % 5 === 0 ? d : '', name: `${cap(DAY[wd(k)])} ${short(k)}`, v: data.entries[k], g: L.goal(data.settings, k, k) });
+  }
+  drawChart(bars);
+  $('table').innerHTML = `<thead><tr><th>${range === 'jaar' ? 'Maand' : 'Dag'}</th><th>Buiten</th><th>Doel</th></tr></thead><tbody>` +
+    bars.map(b => `<tr><th>${b.name}</th><td>${b.v === undefined ? '–' : L.fmt(b.v)}</td><td>${b.g ? L.fmt(b.g) : '–'}</td></tr>`).join('') + '</tbody>';
+  $('pStats').innerHTML = statsHTML(from, to);
+  $('pProg').innerHTML = progHTML(range === 'week' ? 'Weekdoel' : range === 'maand' ? 'Maanddoel' : 'Jaardoel', from, to);
+  if (document.activeElement !== $('setGoal')) $('setGoal').value = data.settings.goalHours;
+  if (document.activeElement !== $('setStart')) $('setStart').value = data.settings.start;
+}
+function drawChart(bars) {
+  const W = 320, H = 190, x0 = 26, y0 = 166, top = 10, hi = Math.max(60, ...bars.map(b => Math.max(b.v || 0, b.g))) / 60;
+  const step = [.5, 1, 2, 5, 10, 20, 25, 50, 100, 200].find(s => hi / s <= 4) || 250, max = Math.ceil(hi / step) * step;
+  const Y = h => y0 - h / max * (y0 - top), bw = (W - x0) / bars.length, w = Math.min(24, Math.max(2, bw - 2));
+  let s = '';
+  for (let h = 0; h <= max; h += step) s += `<line x1="${x0}" x2="${W}" y1="${Y(h)}" y2="${Y(h)}" stroke="#d3e2d9"/><text x="${x0 - 5}" y="${Y(h) + 4}" text-anchor="end">${h.toLocaleString('nl-NL')}</text>`;
+  bars.forEach((b, i) => {
+    const x = x0 + i * bw + (bw - w) / 2, t = Y((b.v || 0) / 60), r = Math.min(4, w / 2, y0 - t);
+    if (b.v) s += `<path fill="#2f7d4f" d="M${x} ${y0}V${t + r}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}V${y0}z"/>`;
+    if (b.lab !== '') s += `<text x="${x0 + (i + .5) * bw}" y="${y0 + 16}" text-anchor="middle">${b.lab}</text>`;
+  });
+  let path = '', pen = false;
+  bars.forEach((b, i) => { if (!b.g) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x0 + i * bw} ${Y(b.g / 60)}H${x0 + (i + 1) * bw}`; pen = true; });
+  s += `<path d="${path}" fill="none" stroke="#173a2b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  bars.forEach((b, i) => s += `<rect class="hit" data-i="${i}" x="${x0 + i * bw}" y="0" width="${bw}" height="${H}"/>`);
+  $('chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Uren buiten per ${range === 'jaar' ? 'maand' : 'dag'}. Alle waarden staan in de tabel hieronder.">${s}</svg>`;
+  $('keyGoal').hidden = !path;
+  const base = range === 'jaar' ? 'Uren per maand' : 'Uren per dag', show = e => {
+    const i = e.target.dataset.i; if (i === undefined) return; const b = bars[i];
+    $('read').textContent = `${b.name}: ${b.v === undefined ? 'niet ingevuld' : L.fmt(b.v)}`;
+    $('chart').querySelectorAll('.hit').forEach(h => h.style.fill = h.dataset.i === i ? '#173a2b1a' : '');
+  };
+  $('read').textContent = base; $('chart').onclick = show; $('chart').onpointerover = show;
+}
+
+function render() {
+  for (const t of ['dag', 'kal', 'voort']) $('s-' + t).hidden = t !== tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  tab === 'dag' ? renderDay() : tab === 'kal' ? renderCal() : renderProg();
+}
+function go(t) { tab = t; render(); scrollTo(0, 0); }
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab === 'dag') day = now; go(b.dataset.tab); });
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+  const n = +b.dataset.add, v = data.entries[day]; if (v === undefined && n < 0) return;
+  setDay(day, Math.max(0, Math.min(1440, (v || 0) + n))); renderDay();
+});
+$('inH').oninput = $('inM').oninput = onType;
+$('dPrev').onclick = () => { day = L.addDays(day, -1); renderDay(); };
+$('dNext').onclick = () => { if (day < now) { day = L.addDays(day, 1); renderDay(); } };
+$('dClear').onclick = () => { const k = day, v = data.entries[k]; setDay(k, undefined); renderDay(); toast('Dag leeggemaakt', 'Ongedaan maken', () => { setDay(k, v); render(); }); };
+$('mPrev').onclick = () => { month = shiftMonth(month, -1); renderCal(); };
+$('mNext').onclick = () => { month = shiftMonth(month, 1); renderCal(); };
+$('cal').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; go('dag'); } };
+$('seg').onclick = e => { if (e.target.dataset.r) { range = e.target.dataset.r; anchor = now; renderProg(); } };
+$('pPrev').onclick = () => { anchor = L.addDays(span()[0], -1); renderProg(); };
+$('pNext').onclick = () => { anchor = L.addDays(span()[1], 1); renderProg(); };
+$('setGoal').onchange = $('setStart').onchange = () => {
+  const g = +$('setGoal').value, s = $('setStart').value;
+  if (!Number.isInteger(g) || g < 1 || g > 8760) return $('setErr').textContent = 'Vul een doel in tussen 1 en 8760 uur.';
+  if (!L.validDate(s)) return $('setErr').textContent = 'Kies een geldige startdatum.';
+  $('setErr').textContent = ''; data.settings = { goalHours: g, start: s }; if (save()) toast('Doel opgeslagen'); renderProg();
+};
+$('exp').onclick = async () => {
+  const f = new File([dump()], `buiten-backup-${now}.json`, { type: 'application/json' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] }))
+    try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+};
+$('imp').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let d; try { d = L.parseBackup(await f.text()); } catch (x) { return toast(x.message); }
+  const n = Object.keys(d.entries).length;
+  if (!confirm(`Deze back-up heeft ${n} ingevulde dagen en vervangt alles wat nu in de app staat. Doorgaan?`)) return;
+  const old = data; data = d; if (!save()) { data = old; return; } render(); toast(`Back-up teruggezet: ${n} dagen`);
+};
+// Na middernacht of bij terugkeren naar de app: spring naar de nieuwe dag.
+function tick() { const t = today(); if (t === now) return; const follow = day === now; now = t; if (follow) day = now; month = now.slice(0, 7); anchor = now; render(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); }); setInterval(tick, 30000);
+
+load(); render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
