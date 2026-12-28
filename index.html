@@ -11,18 +11,31 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--bg:#eaf3ee;--card:#fff;--ink:#173a2b;--soft:#4f6b5e;--line:#d3e2d9;--green:#2f7d4f;--deep:#1f553c;--sun:#ffc83d;--sky:#bee2f0}
+:root{color-scheme:light;--bg:#eaf3ee;--card:#fff;--ink:#173a2b;--soft:#4f6b5e;--line:#d3e2d9;--green:#2f7d4f;--deep:#1f553c;--sun:#ffc83d;--sky:#bee2f0;--act:#2f7d4f;--ont:#d98a1f;--onv:#8b9a92}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{max-width:480px;margin:auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
 section{padding-top:calc(14px + env(safe-area-inset-top))}
-h1,h2,p{margin:0}h1{font-size:19px;text-align:center}h2{font-size:17px}
+h1,h2,p{margin:0}h1{font-size:19px;text-align:center;line-height:1.25}h1 small{display:block;font-size:14px;font-weight:500}h2{font-size:17px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
 .nav button{width:46px;height:46px;border:0;border-radius:50%;background:#fff9;font-size:24px;line-height:1}
 .nav button:disabled{opacity:.3;cursor:default}
 .hero{position:relative;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 0;background:var(--sky);overflow:hidden}
+.hero{--h1:#6fb07d;--h2:#1f553c;--on:#fff;--ln:#fff5}
+.hero[data-s=winter]{--sky:#c3d9e6;--h1:#f3f8fb;--h2:#d6e5ee;--on:#173a2b;--ln:#173a2b40}
+.hero[data-s=lente]{--sky:#cdebf3;--h1:#a3d07c;--h2:#37723f}
+.hero[data-s=herfst]{--sky:#f5e2c8;--h1:#dd8f3d;--h2:#7f3f16}
+.fall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fall i{position:absolute;top:-14px;animation:fall linear infinite}
+[data-s=winter] .fall i{background:#fff;border-radius:50%}[data-s=lente] .fall i{background:#f29cb7;border-radius:80% 10% 80% 10%}[data-s=herfst] .fall i{background:#c9541c;border-radius:80% 0 80% 0}
+@keyframes fall{to{transform:translate(var(--dx),420px) rotate(var(--rot))}}
+#yTitle,#arc{position:relative;z-index:1}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+.badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0;text-align:center;font-size:12px;color:var(--soft)}
+.badges b{display:grid;place-items:center;aspect-ratio:1;max-width:64px;margin:0 auto 5px;border-radius:50%;border:2px dashed #83a08f;font-size:16px;color:var(--soft)}
+.badges .got b{border:3px solid #fff;outline:2px solid var(--sun);background:var(--sun);color:var(--ink)}.badges .got{color:var(--ink)}
 .hero .nav{position:relative;z-index:2}
 .scene{position:relative;height:225px}
 .sun{position:absolute;left:50%;top:150px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:var(--sun);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
@@ -30,11 +43,23 @@ h1,h2,p{margin:0}h1{font-size:19px;text-align:center}h2{font-size:17px}
 .big{position:absolute;inset:38px 0 auto;text-align:center;font-size:48px;font-weight:750;letter-spacing:-.02em;line-height:1.1;z-index:1}
 .big small{display:block;font-size:15px;font-weight:600;letter-spacing:0;margin-top:4px}
 .card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.quick button{min-height:54px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:700}
-.quick button:first-child{background:#e3efe7;color:var(--ink)}
-.quick button:active{transform:scale(.96)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.strip button{min-width:0;height:62px;padding:2px 0;border:1.5px solid transparent;border-radius:12px;background:#fff;font-size:12px;line-height:1.35}
+.strip b{display:block;font-size:15px}.strip .empty{background:none;border:1.5px dashed #83a08f}.strip [aria-current]{background:var(--ink);border:1.5px solid var(--ink);color:#fff}
+.mom{display:flex;align-items:center;border-top:1px solid var(--line)}.mom:first-child{border:0}
+.mom button{border:0;background:none;min-height:54px;padding:8px 0;text-align:left}.mom .ed{flex:1;min-width:0;overflow-wrap:anywhere}.mom .ed span{display:block}.mom .x{width:44px;text-align:center;font-size:20px;color:var(--soft)}
+.sl{margin-top:16px}.sl .row b{font-size:18px}.sl .ctl{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;margin-top:4px}
+.sl .ctl button{height:48px;border:0;border-radius:50%;background:#e3efe7;font-size:24px;line-height:1}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:48px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(to right,var(--c) var(--p,0%),#dbe9e0 var(--p,0%))}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(to right,var(--c) var(--p,0%),#dbe9e0 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.chips button{min-height:44px;padding:0 14px;border:1.5px solid #83a08f;border-radius:22px;background:#fff}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.main{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:700;font-size:17px}.main:disabled{background:#dbe9e0;color:var(--soft);cursor:default}
+.parts{display:flex;flex-wrap:wrap;gap:4px 16px;grid-column:1/-1;font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px;margin-top:14px}
 label{display:block;font-size:14px;color:var(--soft)}
 input:not([type=file]){display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1.5px solid #83a08f;border-radius:12px;background:#fff;color:var(--ink);font-size:18px}
 input[aria-invalid=true]{border-color:#b3261e}
@@ -50,12 +75,18 @@ input[aria-invalid=true]{border-color:#b3261e}
 .cal button b{display:block;font-size:13px}.cal button:disabled{opacity:.4;cursor:default}
 .cal .l0{background:#eef3f0}.cal .l1{background:#d3ead9}.cal .l2{background:#a5d4b1}.cal .l3{background:var(--deep);color:#fff}
 .cal .today{box-shadow:0 0 0 2px var(--ink)}
+.hero .arc{position:static;display:block;width:calc(100% + 32px);height:auto;margin:-4px -16px -1px}.arc text{fill:var(--ink);letter-spacing:-.01em}
+#yStat{margin:0 -16px;padding:2px 20px 18px;background:var(--h2);color:var(--on);text-align:center;font-size:14px;position:relative}
+.duo{display:flex}.duo div{flex:1;padding:0 6px}.duo div+div{border-left:1px solid var(--ln)}.duo span{display:block}.duo b{font-size:19px}
+#yStat p{margin-top:12px}#yStat p i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff;margin-right:7px;vertical-align:-1px}
+.hi{position:relative;z-index:2;text-align:center;font-weight:650;padding:6px 0 4px;overflow-wrap:anywhere}
+.nav.in button{background:#e3efe7}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats b{display:block;font-size:21px}
 .seg{display:flex;background:#dbe9e0;border-radius:14px;padding:4px;margin-bottom:8px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:none}.seg [aria-pressed=true]{background:#fff;font-weight:700}
 .chart{display:block;overflow:visible;width:100%;touch-action:manipulation}.chart text{font-size:11px;fill:var(--soft)}
 .chart .hit{fill:transparent;cursor:pointer;outline-offset:-2px}
-.key{display:flex;gap:16px;font-size:13px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:6px;vertical-align:-1px}.key .g{height:0;border-top:2px dashed var(--ink);background:none;border-radius:0;width:18px;vertical-align:4px}
+.key{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:6px;vertical-align:-1px}.key .g{height:0;border-top:2px dashed var(--ink);background:none;border-radius:0;width:18px;vertical-align:4px}
 .read{min-height:24px;margin:8px 0;font-weight:650}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:9px 0 9px 6px;border-top:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{border:0;color:var(--soft)}
@@ -64,52 +95,65 @@ summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-wei
 .btns button{min-height:50px;border:1.5px solid var(--green);background:#fff;border-radius:14px;font-weight:650}
 .tabs{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs div{max-width:480px;margin:auto;display:flex}
-.tabs button{flex:1;min-height:60px;border:0;background:none;color:var(--soft);border-top:4px solid transparent}
+.tabs button{flex:1 1 auto;padding:0 4px;font-size:15px;min-height:60px;border:0;background:none;color:var(--soft);border-top:4px solid transparent}
 .tabs [aria-current]{color:var(--ink);font-weight:750;border-color:var(--green)}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:448px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:6}
 #toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:44px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <section id="s-dag" style="padding-top:0">
-  <div class="hero">
+  <div class="hero" id="dHero"><div class="fall" aria-hidden="true"></div>
+    <p class="hi" id="hi"></p>
     <div class="nav"><button id="dPrev" aria-label="Vorige dag">‹</button><h1 id="dTitle"></h1><button id="dNext" aria-label="Volgende dag">›</button></div>
     <div class="scene"><div class="sun" id="sun"></div><div class="big" aria-live="polite"><span id="dBig"></span><small id="dSub"></small></div>
-      <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#6fb07d" d="M0 45Q90-10 200 35T400 20V90H0z"/><path fill="#1f553c" d="M0 66Q120 30 230 62T400 52V90H0z"/></svg></div>
+      <svg id="dHills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true" style="overflow:visible"></svg></div>
   </div>
-  <div class="card">
-    <div class="quick"><button data-add="-15">−15 min</button><button data-add="15">+15 min</button><button data-add="30">+30 min</button><button data-add="60">+1 uur</button></div>
-    <div class="fields"><label>Uren<input id="inH" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>Minuten<input id="inM" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
+  <div class="strip" id="strip" aria-label="Laatste dagen"></div>
+  <div class="card" id="form"><h2 id="fTitle"></h2><p class="muted" id="fNote"></p>
+    <div class="sl" style="--c:var(--act)"><div class="row"><label for="rA"><i class="dot" style="background:var(--act)"></i>Actief</label><b id="vA"></b></div><div class="ctl"><button data-f="a" data-n="-5" aria-label="Actief 5 minuten minder">−</button><input type="range" id="rA" data-f="a" min="0" max="480" step="15"><button data-f="a" data-n="5" aria-label="Actief 5 minuten meer">+</button></div></div>
+    <div class="sl" style="--c:var(--ont)"><div class="row"><label for="rO"><i class="dot" style="background:var(--ont)"></i>Ontspannen</label><b id="vO"></b></div><div class="ctl"><button data-f="o" data-n="-5" aria-label="Ontspannen 5 minuten minder">−</button><input type="range" id="rO" data-f="o" min="0" max="480" step="15"><button data-f="o" data-n="5" aria-label="Ontspannen 5 minuten meer">+</button></div></div>
+    <div class="chips" id="chips" role="group" aria-label="Activiteit kiezen, mag leeg blijven"></div>
+    <label>Nieuwe activiteit (hoeft niet)<input id="inN" type="text" maxlength="40" autocomplete="off" enterkeyhint="done"></label>
     <p class="err" id="dErr" role="alert"></p>
-    <button class="link" id="dClear">Dag leegmaken</button>
+    <button class="main" id="add"></button><button class="link" id="cancel">Annuleren</button>
   </div>
-  <div class="card" id="dMonth"></div>
-  <div class="card" id="dYear"></div>
+  <div class="card" id="dList"></div>
 </section>
 <section id="s-kal" hidden>
   <div class="nav"><button id="mPrev" aria-label="Vorige maand">‹</button><h1 id="mTitle"></h1><button id="mNext" aria-label="Volgende maand">›</button></div>
   <div class="cal" id="cal"></div>
   <div class="card stats" id="mStats"></div>
-  <div class="card" id="mProg"></div>
 </section>
-<section id="s-voort" hidden>
-  <div class="seg" id="seg"><button data-r="week">Week</button><button data-r="maand">Maand</button><button data-r="jaar">Jaar</button></div>
-  <div class="nav"><button id="pPrev" aria-label="Vorige periode">‹</button><h1 id="pTitle"></h1><button id="pNext" aria-label="Volgende periode">›</button></div>
-  <div class="card"><div class="key"><span><i></i>Buiten</span><span id="keyGoal"><i class="g"></i>Doel</span></div><p class="read" id="read" aria-live="polite"></p><div id="chart"></div>
-    <details><summary>Bekijk als tabel</summary><table id="table"></table></details></div>
+<section id="s-voort" hidden style="padding-top:0">
+  <div class="hero" id="yHero"><div class="fall" aria-hidden="true"></div><h1 id="yTitle" style="padding-top:12px"></h1><div id="arc"></div><div id="yStat"></div></div>
+  <div class="card">
+    <div class="seg" id="seg"><button data-r="week">Week</button><button data-r="maand">Maand</button><button data-r="jaar">Jaar</button></div>
+    <div class="nav in"><button id="pPrev" aria-label="Vorige periode">‹</button><h2 id="pTitle"></h2><button id="pNext" aria-label="Volgende periode">›</button></div>
+    <p class="read" id="read" aria-live="polite"></p><div id="chart"></div>
+    <div class="key"><span><i style="background:var(--act)"></i>Actief</span><span><i style="background:var(--ont)"></i>Ontspannen</span><span id="keyOnv"><i style="background:var(--onv)"></i>Niet verdeeld</span><span id="keyGoal"><i class="g"></i>Doel</span></div>
+    <details><summary>Bekijk als tabel</summary><p class="muted">Uren en minuten</p><table id="table"></table></details>
+  </div>
+  <div class="card" id="miles"></div>
   <div class="card" id="pProg"></div>
   <div class="card stats" id="pStats"></div>
-  <div class="card"><h2>Instellingen</h2>
-    <div class="fields"><label>Doel per jaar (uren)<input id="setGoal" type="text" inputmode="numeric" maxlength="4"></label><label>Doel telt vanaf<input id="setStart" type="date"></label></div>
+</section>
+<section id="s-set" hidden>
+  <h1 style="padding:10px 0">Instellingen</h1>
+  <div class="card"><h2>Jouw naam</h2><label style="margin-top:8px">Zo begroet de app je<input id="setName" type="text" maxlength="30" autocomplete="given-name" enterkeyhint="done"></label></div>
+  <div class="card"><h2>Doel</h2>
+    <div class="fields"><label>Uren per jaar<input id="setGoal" type="text" inputmode="numeric" maxlength="4"></label><label>Doel telt vanaf<input id="setStart" type="date"></label></div>
     <p class="err" id="setErr" role="alert"></p>
-    <h2 style="margin-top:20px">Back-up</h2><p class="muted">Alles staat alleen op deze telefoon. Bewaar af en toe een back-up.</p>
+  </div>
+  <div class="card" id="catBox"><h2>Eigen activiteiten</h2><p class="muted">Weghalen verandert niets aan dagen die al zijn ingevuld.</p><div id="cats"></div></div>
+  <div class="card"><h2>Back-up</h2><p class="muted">Alles staat alleen op deze telefoon. Bewaar af en toe een back-up.</p>
     <div class="btns"><button id="exp">Opslaan</button><button id="imp">Terugzetten</button></div><input type="file" id="file" accept=".json,application/json" hidden>
   </div>
 </section>
 </main>
-<nav class="tabs" aria-label="Hoofdmenu"><div><button data-tab="dag">Invullen</button><button data-tab="kal">Kalender</button><button data-tab="voort">Voortgang</button></div></nav>
+<nav class="tabs" aria-label="Hoofdmenu"><div><button data-tab="dag">Invullen</button><button data-tab="voort">Voortgang</button><button data-tab="kal">Kalender</button><button data-tab="set">Instellingen</button></div></nav>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script src="logic.js"></script>
 <script>
@@ -121,13 +165,15 @@ const today = () => { const d = new Date(); return L.key(d.getFullYear(), d.getM
 const wd = k => (new Date(k + 'T12:00:00Z').getUTCDay() + 6) % 7;
 const hrs = m => { const r = Math.round(m / 6) / 10; return r.toLocaleString('nl-NL'); };
 
-let data = { entries: {}, settings: L.cleanSettings() };
+let data = { days: {}, settings: L.cleanSettings(), cats: [] }, entries = {};
 function load() {
   const raw = localStorage.getItem(KEY);
-  if (raw) try { data = L.parseBackup(raw); } catch { localStorage.setItem(KEY + '-beschadigd', raw); toast('De opgeslagen gegevens zijn onleesbaar. Zet een back-up terug.'); }
+  if (raw) try { data = L.parseBackup(raw); if (!(JSON.parse(raw).v >= 3)) localStorage.setItem(KEY + '-oud', raw); } catch { localStorage.setItem(KEY + '-beschadigd', raw); toast('De opgeslagen gegevens zijn onleesbaar. Zet een back-up terug.'); }
+  entries = L.totals(data.days);
 }
-const dump = () => JSON.stringify({ app: 'buiten', entries: data.entries, settings: data.settings });
+const dump = () => JSON.stringify({ app: 'buiten', v: 3, days: data.days, settings: data.settings, cats: data.cats });
 function save() {
+  entries = L.totals(data.days);
   try { localStorage.setItem(KEY, dump()); return true; }
   catch { toast('Opslaan is niet gelukt. Maak een back-up en probeer het opnieuw.'); return false; }
 }
@@ -146,7 +192,7 @@ const monthName = ym => MON[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4);
 function progHTML(title, from, to) {
   const s = data.settings;
   if (to < s.start) return `<h2>${title}</h2><p class="muted" style="margin-top:6px">Je doel telt vanaf ${longDate(s.start)}. Uren van daarvoor worden wel bewaard.</p>`;
-  const p = L.progress(data.entries, s, from, to, now), pct = v => Math.min(100, v / p.goal * 100);
+  const p = L.progress(entries, s, from, to, now), pct = v => Math.min(100, v / p.goal * 100);
   let line = 'Nog niet begonnen';
   if (p.expected > 0) line = Math.abs(p.diff) < 1 ? 'Precies op schema' : `<b>${L.fmt(p.diff)}</b> ${p.diff > 0 ? 'voor' : 'achter'} op schema`;
   if (p.done >= p.goal) line = '<b>Doel gehaald!</b>';
@@ -157,46 +203,86 @@ function progHTML(title, from, to) {
 }
 const longDate = k => { const [y, m, d] = L.parts(k); return `${d} ${MON[m - 1]} ${y}`; };
 function statsHTML(from, to) {
-  const s = L.sum(data.entries, from, to);
-  return `<div><span class="muted">Totaal</span><b>${L.fmt(s.total)}</b></div><div><span class="muted">Gemiddeld per dag</span><b>${s.avg === null ? '–' : L.fmt(s.avg)}</b><span class="muted">${s.filled} ${s.filled === 1 ? 'dag' : 'dagen'} ingevuld</span></div>`;
+  const s = L.sum(entries, from, to), p = L.split(data.days, from, to);
+  return `<div><span class="muted">Totaal</span><b>${L.fmt(s.total)}</b></div><div><span class="muted">Gemiddeld per dag</span><b>${s.avg === null ? '–' : L.fmt(s.avg)}</b><span class="muted">${s.filled} ${s.filled === 1 ? 'dag' : 'dagen'} ingevuld</span></div>${s.total ? `<div class="parts">${partsHTML(p)}</div>` : ''}`;
 }
 
-function renderDay(keepInputs) {
-  const v = data.entries[day], [y, m, d] = L.parts(day);
-  const names = ['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
-  $('dTitle').textContent = day === now ? 'Vandaag' : day === L.addDays(now, -1) ? 'Gisteren' : `${names[wd(day)]} ${d} ${MON[m - 1]}${y !== +now.slice(0, 4) ? ' ' + y : ''}`;
+const acts = () => [...L.ACT, ...data.cats];
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const PART = [['a', 'actief', '--act'], ['o', 'ontspannen', '--ont'], ['u', 'niet verdeeld', '--onv']];
+const partsText = p => PART.filter(q => p[q[0]]).map(q => L.fmt(p[q[0]]) + ' ' + q[1]).join(', ');
+const partsHTML = p => PART.filter(q => p[q[0]]).map(q => `<span style="display:inline-block;margin-right:12px"><i class="dot" style="background:var(${q[2]})"></i>${L.fmt(p[q[0]])} ${q[1]}</span>`).join('');
+const NAMES = ['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+let draft;
+const newDraft = () => draft = { i: null, n: '', a: 0, o: 0, was: 0 };
+
+function renderDay() {
+  const v = entries[day], [y, m, d] = L.parts(day), list = data.days[day];
+  const rel = day === now ? 'Vandaag' : day === L.addDays(now, -1) ? 'Gisteren' : day === L.addDays(now, -2) ? 'Eergisteren' : y !== +now.slice(0, 4) ? y : '';
+  $('dTitle').innerHTML = `${NAMES[wd(day)]} ${d} ${MON[m - 1]}<small>${rel || '&nbsp;'}</small>`;
   $('dNext').disabled = day >= now;
-  $('dBig').textContent = v === undefined ? 'Nog leeg' : L.fmt(v);
   const target = data.settings.goalHours * 60 / L.diy(y);
-  $('dSub').textContent = v === undefined ? 'Hoe lang was je buiten?' : `buiten, gemiddeld doel is ${L.fmt(target)}`;
+  $('dBig').textContent = v === undefined ? 'Nog leeg' : L.fmt(v);
+  $('dSub').textContent = v === undefined ? 'Nog niets ingevuld voor deze dag' : `buiten, gemiddeld doel is ${L.fmt(target)}`;
+  const nm = data.settings.name, who = nm ? ', ' + nm : '', t0 = entries[now];
+  $('hi').textContent = t0 === undefined ? `Welkom terug${who}. Al buiten geweest?` : t0 >= data.settings.goalHours * 60 / L.diy(+now.slice(0, 4)) ? `Wat een dag${who}! Dagdoel gehaald.` : t0 ? `Lekker bezig${who}!` : `Welkom terug${who}. Morgen weer een kans.`;
+  const sea = setSeason($('dHero'), day);
+  $('dHills').innerHTML = tree(62, 30, 1, sea) + tree(92, 27, .75, sea) + tree(330, 48, .9, sea) + '<path style="fill:var(--h1)" d="M0 45Q90-10 200 35T400 20V90H0z"/><path style="fill:var(--h2)" d="M0 66Q120 30 230 62T400 52V90H0z"/>';
   $('sun').style.transform = `translateY(${-140 * Math.min(1, (v || 0) / target)}px)`;
-  if (!keepInputs) { $('inH').value = v === undefined ? '' : Math.floor(v / 60); $('inM').value = v === undefined ? '' : v % 60; setErr(''); }
-  $('dClear').hidden = v === undefined;
-  const ym = day.slice(0, 7);
-  $('dMonth').innerHTML = progHTML(cap(MON[m - 1]), ...monthSpan(ym));
-  $('dYear').innerHTML = progHTML('Heel ' + y, y + '-01-01', y + '-12-31');
+  const end = day > L.addDays(now, -7) ? now : day;
+  let h = '';
+  for (let k = L.addDays(end, -6); k <= end; k = L.addDays(k, 1)) {
+    const e = entries[k];
+    h += `<button data-go="${k}" class="${e === undefined ? 'empty' : ''}" ${k === day ? 'aria-current="date"' : ''} aria-label="${longDate(k)}, ${e === undefined ? 'nog leeg' : L.fmt(e)}">${DAY[wd(k)]}<b>${+k.slice(8)}</b>${e === undefined ? 'leeg' : Math.floor(e / 60) + ':' + L.pad(e % 60)}</button>`;
+  }
+  $('strip').innerHTML = h;
+  $('dList').innerHTML = list === undefined ? '<h2>Nog niets ingevuld</h2><button class="link" data-zero style="margin:0">Ik was niet buiten deze dag</button>'
+    : !list.length ? '<h2>Niet buiten geweest</h2><button class="link" data-unzero style="margin:0">Toch leegmaken</button>'
+    : '<h2 style="margin-bottom:6px">Al ingevuld</h2><div>' + list.map((x, i) => `<div class="mom"><button class="ed" data-e="${i}"><b>${esc(x.n || 'Buiten')}</b><span class="muted">${partsHTML(x)}</span></button><button class="x" data-x="${i}" aria-label="Verwijder ${esc(x.n || 'moment')}">×</button></div>`).join('') + '</div><p class="muted">Tik op een regel om die aan te passen.</p>';
+  // Is er al iets ingevuld, dan staat de lijst boven het formulier; anders eronder.
+  if (list) $('form').before($('dList')); else $('form').after($('dList'));
 }
-function setErr(t) { $('dErr').textContent = t; for (const i of ['inH', 'inM']) $(i).setAttribute('aria-invalid', !!t); }
-function setDay(k, v) { if (v === undefined) delete data.entries[k]; else data.entries[k] = v; return save(); }
-function onType() {
-  const h = $('inH').value.trim(), m = $('inM').value.trim();
-  if (!h && !m) { setErr(''); setDay(day, undefined); return renderDay(true); }
-  if (!/^\d*$/.test(h + m)) return setErr('Vul alleen hele getallen in. Dit is nog niet opgeslagen.');
-  if (+m > 59) return setErr('Minuten gaan van 0 tot en met 59. Dit is nog niet opgeslagen.');
-  const t = +h * 60 + +m;
-  if (t > 1440) return setErr('Een dag heeft maximaal 24 uur. Dit is nog niet opgeslagen.');
-  setErr(''); setDay(day, t); renderDay(true);
+function renderDraft() {
+  const t = draft.a + draft.o, list = data.days[day] || [], ed = draft.i !== null, d = +day.slice(8) + ' ' + MON[+day.slice(5, 7) - 1];
+  $('fTitle').textContent = ed ? 'Aanpassen' : list.length ? 'Nog iets toevoegen' : 'Hoe lang was je buiten?';
+  $('fNote').textContent = ed && draft.was ? `Dit was ${L.fmt(draft.was)}, nog niet verdeeld. Schuif het zoals het was.` : ed ? 'Pas de tijd of de activiteit aan.' : list.length ? 'Dit komt bij wat er al staat.' : 'Vul de hele dag in, of elke activiteit apart.';
+  for (const [f, r, o] of [['a', 'rA', 'vA'], ['o', 'rO', 'vO']]) {
+    $(r).value = draft[f]; $(r).style.setProperty('--p', Math.min(100, draft[f] / 4.8) + '%'); $(r).setAttribute('aria-valuetext', L.fmt(draft[f])); $(o).textContent = L.fmt(draft[f]);
+  }
+  $('chips').innerHTML = acts().map(n => `<button data-c="${esc(n)}" aria-pressed="${draft.n === n}">${esc(n)}${list.some((x, i) => x.n === n && i !== draft.i) ? ' ✓' : ''}</button>`).join('');
+  if (document.activeElement !== $('inN')) $('inN').value = acts().includes(draft.n) ? '' : draft.n;
+  const total = L.dayTotal(list.filter((x, i) => i !== draft.i)) + t, over = total > 1440;
+  $('dErr').textContent = over ? 'Samen is dit meer dan 24 uur op één dag.' : '';
+  $('add').disabled = !t || over;
+  $('add').textContent = !t ? 'Schuif eerst een tijd' : ed ? 'Wijziging opslaan' : `${L.fmt(t)} toevoegen aan ${d}`;
+  $('cancel').hidden = !ed;
 }
+function setDay(k, v) { if (v === undefined) delete data.days[k]; else data.days[k] = v; const ok = save(); if (tab === 'dag') { renderDay(); renderDraft(); } else render(); return ok; }
+function commit(k, d) {
+  const list = (data.days[k] || []).slice(), m = { n: d.n.trim(), a: d.a, o: d.o, u: 0 };
+  m.n = acts().find(x => L.same(x, m.n)) || m.n;
+  if (d.i === null) list.push(m); else list[d.i] = m;
+  if (L.dayTotal(list) > 1440) return toast('Samen is dit meer dan 24 uur op één dag.');
+  data.cats = L.cleanCats([...data.cats, m.n]);
+  return setDay(k, list);
+}
+// Verlaat ze de dag met een ingestelde tijd die nog niet is toegevoegd, bied die dan alsnog aan.
+function leave() {
+  const d = draft, k = day; newDraft(); $('inN').value = '';
+  if (d.i !== null) toast('Wijziging niet opgeslagen');
+  else if (d.a + d.o) toast(`${L.fmt(d.a + d.o)} is nog niet toegevoegd`, 'Toevoegen', () => { const old = entries; if (commit(k, d)) { const m = celebrate(k, old); if (m) toast(m); } });
+}
+function pickDay(k) { if (k !== day && k <= now) { leave(); day = k; } if (tab === 'dag') { renderDay(); renderDraft(); } }
 
 function renderCal() {
   const [from, to] = monthSpan(month), target = data.settings.goalHours * 60 / L.diy(+month.slice(0, 4));
   $('mTitle').textContent = cap(monthName(month)); $('mNext').disabled = month >= now.slice(0, 7);
   let h = DAY.map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(wd(from));
   for (let k = from; k <= to; k = L.addDays(k, 1)) {
-    const v = data.entries[k], lvl = v === undefined ? '' : v === 0 ? 'l0' : v < target / 2 ? 'l1' : v < target ? 'l2' : 'l3';
+    const v = entries[k], lvl = v === undefined ? '' : v === 0 ? 'l0' : v < target / 2 ? 'l1' : v < target ? 'l2' : 'l3';
     h += `<button class="${lvl}${k === now ? ' today' : ''}" data-day="${k}" ${k > now ? 'disabled' : ''} aria-label="${longDate(k)}, ${v === undefined ? 'niet ingevuld' : L.fmt(v)}">${+k.slice(8)}<b>${v === undefined ? '&nbsp;' : Math.floor(v / 60) + ':' + L.pad(v % 60)}</b></button>`;
   }
-  $('cal').innerHTML = h; $('mStats').innerHTML = statsHTML(from, to); $('mProg').innerHTML = progHTML('Maanddoel', from, to);
+  $('cal').innerHTML = h; $('mStats').innerHTML = statsHTML(from, to);
 }
 
 function span() {
@@ -211,19 +297,98 @@ function renderProg() {
   $('pTitle').textContent = range === 'week' ? `${short(from)} t/m ${short(to)} ${to.slice(0, 4)}` : range === 'maand' ? cap(monthName(from.slice(0, 7))) : y;
   $('pNext').disabled = to >= now;
   if (range === 'jaar') for (let m = 1; m <= 12; m++) {
-    const [a, b] = monthSpan(y + '-' + L.pad(m)), s = L.sum(data.entries, a, b);
-    bars.push({ lab: MON[m - 1][0].toUpperCase(), name: cap(MON[m - 1]), v: s.filled ? s.total : undefined, g: L.goal(data.settings, a, b) });
+    const [a, b] = monthSpan(y + '-' + L.pad(m)), s = L.sum(entries, a, b);
+    bars.push({ lab: MON[m - 1][0].toUpperCase(), name: cap(MON[m - 1]), v: s.filled ? s.total : undefined, p: L.split(data.days, a, b), g: L.goal(data.settings, a, b) });
   } else for (let k = from; k <= to; k = L.addDays(k, 1)) {
     const d = +k.slice(8);
-    bars.push({ lab: range === 'week' ? DAY[wd(k)] : d === 1 || d % 5 === 0 ? d : '', name: `${cap(DAY[wd(k)])} ${short(k)}`, v: data.entries[k], g: L.goal(data.settings, k, k) });
+    bars.push({ lab: range === 'week' ? DAY[wd(k)] : d === 1 || d % 5 === 0 ? d : '', name: `${cap(DAY[wd(k)])} ${short(k)}`, v: entries[k], p: L.split(data.days, k, k), g: L.goal(data.settings, k, k) });
   }
   drawChart(bars);
-  $('table').innerHTML = `<thead><tr><th>${range === 'jaar' ? 'Maand' : 'Dag'}</th><th>Buiten</th><th>Doel</th></tr></thead><tbody>` +
-    bars.map(b => `<tr><th>${b.name}</th><td>${b.v === undefined ? '–' : L.fmt(b.v)}</td><td>${b.g ? L.fmt(b.g) : '–'}</td></tr>`).join('') + '</tbody>';
+  const hm = m => m ? Math.floor(Math.round(m) / 60) + ':' + L.pad(Math.round(m) % 60) : '–', onv = bars.some(b => b.p.u);
+  $('table').innerHTML = `<thead><tr><th>${range === 'jaar' ? 'Maand' : 'Dag'}</th><th>Actief</th><th>Ontsp.</th>${onv ? '<th>Onverd.</th>' : ''}<th>Totaal</th><th>Doel</th></tr></thead><tbody>` +
+    bars.map(b => `<tr><th>${b.name}</th><td>${hm(b.p.a)}</td><td>${hm(b.p.o)}</td>${onv ? `<td>${hm(b.p.u)}</td>` : ''}<td>${b.v === 0 ? '0:00' : hm(b.v)}</td><td>${hm(b.g)}</td></tr>`).join('') + '</tbody>';
   $('pStats').innerHTML = statsHTML(from, to);
   $('pProg').innerHTML = progHTML(range === 'week' ? 'Weekdoel' : range === 'maand' ? 'Maanddoel' : 'Jaardoel', from, to);
+  $('pProg').hidden = range === 'jaar';
+  renderYear(+(to < now ? to : now).slice(0, 4));
+}
+function renderSet() {
+  if (document.activeElement !== $('setName')) $('setName').value = data.settings.name;
+  $('catBox').hidden = !data.cats.length;
+  $('cats').innerHTML = data.cats.map((c, i) => `<div class="mom"><span style="flex:1;overflow-wrap:anywhere">${esc(c)}</span><button class="x" data-cat="${i}" aria-label="${esc(c)} weghalen">×</button></div>`).join('');
   if (document.activeElement !== $('setGoal')) $('setGoal').value = data.settings.goalHours;
   if (document.activeElement !== $('setStart')) $('setStart').value = data.settings.start;
+}
+function tree(x, y, k, s) {
+  const c = { lente: ['#f4a9c0', '#f9cbd8'], zomer: ['#2f7d4f', '#4f9a63'], herfst: ['#c9541c', '#e8a13a'] }[s];
+  return `<g transform="translate(${x} ${y}) scale(${k})">` + (s === 'winter'
+    ? '<path fill="#6b4a33" d="M-2-6h4V6h-4z"/><path fill="#2c6650" d="M0-46L15-22H8L18-4H-18L-8-22H-15z"/><path fill="#fff" d="M0-46L8-33Q4-30 1-33Q-3-29-8-33zM-13-13Q-7-8-2-12Q4-7 13-13L18-4H-18z"/>'
+    : `<path fill="#6b4a33" d="M-2.500-18h5V6h-5z"/><circle cx="-8" cy="-24" r="11" fill="${c[0]}"/><circle cx="8" cy="-23" r="11" fill="${c[0]}"/><circle cy="-34" r="13" fill="${c[1]}"/>`) + '</g>';
+}
+// Zet kleuren en vallende sneeuw, bloesem of blaadjes. Alleen bij een ander seizoen opnieuw, zodat de beweging doorloopt.
+function setSeason(hero, k) {
+  const s = L.season(k); if (hero.dataset.s === s) return s;
+  hero.dataset.s = s;
+  hero.querySelector('.fall').innerHTML = s === 'zomer' ? '' : Array.from({ length: s === 'winter' ? 26 : 12 }, () => {
+    const r = Math.random, w = s === 'winter' ? 4 + r() * 5 : 8 + r() * 5, d = 9 + r() * 9;
+    return `<i style="left:${r() * 100}%;width:${w}px;height:${w}px;--dx:${r() * 80 - 40}px;--rot:${s === 'winter' ? 0 : 200 + r() * 500}deg;animation-duration:${d}s;animation-delay:-${r() * d}s"></i>`;
+  }).join('');
+  return s;
+}
+function renderMiles(y) {
+  const m = L.milestones(entries, data.settings, y), next = m.list.find(x => !x.date), best = L.longest(entries);
+  const sh = k => +k.slice(8) + ' ' + MON[+k.slice(5, 7) - 1].slice(0, 3);
+  $('miles').innerHTML = `<h2>Mijlpalen ${y}</h2><div class="badges">${m.list.map(x => `<div class="${x.date ? 'got' : ''}"><b>${x.h}</b>${x.date ? sh(x.date) : 'uur'}</div>`).join('')}</div>
+    <p>${next ? `Nog <b>${L.fmt(next.h * 60 - m.total)}</b> tot ${next.h} uur` : '<b>Alle mijlpalen gehaald!</b>'}</p>
+    ${best ? `<p class="muted" style="margin-top:6px">Langste dag ooit: ${L.fmt(best.v)} op ${longDate(best.k)}</p>` : ''}`;
+}
+// Vergelijkt voor en na het invullen. Geeft een feesttekst terug als er net iets is gehaald.
+function celebrate(k, old) {
+  const s = data.settings, y = +k.slice(0, 4), target = s.goalHours * 60 / L.diy(y), who = s.name ? ', ' + s.name : '';
+  const had = L.milestones(old, s, y).list, got = L.milestones(entries, s, y).list.filter((x, i) => x.date && !had[i].date).pop();
+  if (got) { confetti(160); return got.h === s.goalHours ? `Jaardoel gehaald${who}! ${got.h} uur buiten!` : `Mijlpaal${who}! ${got.h} uur buiten.`; }
+  const was = L.longest(old), best = L.longest(entries);
+  const record = best && best.k === k && was && best.v > was.v && Object.keys(old).length >= 7;
+  if ((old[k] || 0) < target && entries[k] >= target) { confetti(80); return record ? `Dagdoel gehaald en je langste dag ooit${who}!` : `Dagdoel gehaald${who}!`; }
+  if (record) { confetti(80); return `Je langste dag ooit${who}!`; }
+  return '';
+}
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  $('confetti')?.remove();
+  const c = document.createElement('canvas'), g = c.getContext('2d'), W = innerWidth, Hh = innerHeight, r = Math.random, dpr = Math.min(2, devicePixelRatio || 1);
+  c.id = 'confetti'; c.width = W * dpr; c.height = Hh * dpr; g.scale(dpr, dpr); document.body.append(c);
+  const col = ['#ffc83d', '#2f7d4f', '#f29cb7', '#4aa3c7', '#d9622b'];
+  const ps = Array.from({ length: n }, (_, i) => ({ x: W / 2 + (r() - .5) * 80, y: Hh * .45, vx: (r() - .5) * 620, vy: -250 - r() * 520, a: r() * 6, va: (r() - .5) * 12, w: 6 + r() * 5, c: col[i % col.length] }));
+  let last, t0;
+  requestAnimationFrame(function step(t) {
+    t0 ??= t; const dt = Math.min(.05, (t - (last ?? t)) / 1000); last = t; const age = (t - t0) / 1000;
+    if (age > 3.2 || !c.isConnected) return c.remove();
+    g.clearRect(0, 0, W, Hh); g.globalAlpha = Math.min(1, (3.2 - age) / .8);
+    for (const p of ps) { p.vy += 700 * dt; p.vx *= 1 - .8 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); g.restore(); }
+    requestAnimationFrame(step);
+  });
+}
+// Jaarvoortgang: de zon loopt langs een boog van 0 uur (links) naar het doel (rechts).
+function renderYear(y) {
+  const from = y + '-01-01', to = y + '-12-31', s = data.settings, has = to >= s.start, p = L.progress(entries, s, from, to, now), all = L.sum(entries, from, to);
+  const at = f => { const a = Math.PI * (1 - Math.max(0, Math.min(1, f))); return [187.5 + 150 * Math.cos(a), 172 - 138 * Math.sin(a)].map(v => v.toFixed(1)); };
+  const arc = f => `M${at(0)}A150 138 0 0 1 ${at(f)}`, f = has ? p.done / p.goal : 0, e = has ? p.expected / p.goal : 0;
+  $('yTitle').innerHTML = `Jaardoel ${y}<small>${s.name ? `Zo sta je ervoor, ${esc(s.name)}` : 'Zo sta je ervoor'}</small>`;
+  const sea = setSeason($('yHero'), now);
+  $('arc').innerHTML = `<svg class="arc" viewBox="0 0 375 215" role="img" aria-label="${has ? `${hrs(p.done)} van ${hrs(p.goal)} uur, verwacht tot nu: ${hrs(p.expected)} uur` : hrs(all.total) + ' uur'}">
+    <path d="${arc(1)}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    ${f > 0 ? `<path d="${arc(f)}" fill="none" stroke="#2f7d4f" stroke-width="10" stroke-linecap="round"/>` : ''}
+    ${tree(95, 168, .8, sea)}${tree(118, 169, .6, sea)}${tree(262, 180, .75, sea)}<path style="fill:var(--h1)" d="M0 178Q85 148 188 172T375 160V215H0z"/><path style="fill:var(--h2)" d="M0 196Q112 172 216 194T375 186V215H0z"/>
+    ${has ? `<circle cx="${at(f)[0]}" cy="${at(f)[1]}" r="17" fill="#ffc83d" stroke="#fff" stroke-width="3"/>${e > 0 ? `<circle cx="${at(e)[0]}" cy="${at(e)[1]}" r="6" fill="#173a2b" stroke="#fff" stroke-width="2"/>` : ''}` : ''}
+    <text x="187.5" y="112" text-anchor="middle" font-size="44" font-weight="750">${hrs(has ? p.done : all.total)}</text>
+    <text x="187.5" y="137" text-anchor="middle" font-size="16" font-weight="600">${has ? `van ${hrs(p.goal)} uur in ${y}` : `uur buiten in ${y}`}</text></svg>`;
+  const ym = now.slice(0, 7), [mf, mt] = monthSpan(ym), q = L.progress(entries, s, mf, mt, now);
+  const st = x => x.done >= x.goal ? 'Doel gehaald!' : x.expected <= 0 ? 'Nog niet begonnen' : Math.abs(x.diff) < 1 ? 'Op schema' : `${L.fmt(x.diff)} ${x.diff > 0 ? 'voor' : 'achter'}`;
+  const thisYear = y === +now.slice(0, 4), cell = (n, x) => `<div><span>${n}</span><b>${st(x)}</b></div>`;
+  renderMiles(y);
+  $('yStat').innerHTML = !has ? `<p>Je doel telt vanaf ${longDate(s.start)}.</p>`
+    : `<div class="duo">${cell('Heel ' + y, p)}${thisYear && mt >= s.start ? cell(cap(MON[+ym.slice(5) - 1]), q) : ''}</div>${e > 0 && e < 1 ? '<p><i></i>Hier zou je dit jaar nu moeten zijn</p>' : ''}`;
 }
 function drawChart(bars) {
   const W = 320, H = 190, x0 = 26, y0 = 166, top = 10, hi = Math.max(60, ...bars.map(b => Math.max(b.v || 0, b.g))) / 60;
@@ -232,8 +397,13 @@ function drawChart(bars) {
   let s = '';
   for (let h = 0; h <= max; h += step) s += `<line x1="${x0}" x2="${W}" y1="${Y(h)}" y2="${Y(h)}" stroke="#d3e2d9"/><text x="${x0 - 5}" y="${Y(h) + 4}" text-anchor="end">${h.toLocaleString('nl-NL')}</text>`;
   bars.forEach((b, i) => {
-    const x = x0 + i * bw + (bw - w) / 2, t = Y((b.v || 0) / 60), r = Math.min(4, w / 2, y0 - t);
-    if (b.v) s += `<path fill="#2f7d4f" d="M${x} ${y0}V${t + r}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}V${y0}z"/>`;
+    const x = x0 + i * bw + (bw - w) / 2, segs = [['a', '--act'], ['o', '--ont'], ['u', '--onv']].filter(q => b.p[q[0]]);
+    let acc = 0;
+    segs.forEach(([f, c], j) => {
+      const bot = Y(acc / 60) - (j ? 2 : 0); acc += b.p[f];
+      const t = Math.min(bot - 1, Y(acc / 60)), r = j === segs.length - 1 ? Math.min(4, w / 2, bot - t) : 0;
+      s += `<path style="fill:var(${c})" d="M${x} ${bot}V${t + r}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}V${bot}z"/>`;
+    });
     if (b.lab !== '') s += `<text x="${x0 + (i + .5) * bw}" y="${y0 + 16}" text-anchor="middle">${b.lab}</text>`;
   });
   let path = '', pen = false;
@@ -241,34 +411,47 @@ function drawChart(bars) {
   s += `<path d="${path}" fill="none" stroke="#173a2b" stroke-width="2" stroke-dasharray="5 4"/>`;
   bars.forEach((b, i) => s += `<rect class="hit" data-i="${i}" x="${x0 + i * bw}" y="0" width="${bw}" height="${H}"/>`);
   $('chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Uren buiten per ${range === 'jaar' ? 'maand' : 'dag'}. Alle waarden staan in de tabel hieronder.">${s}</svg>`;
-  $('keyGoal').hidden = !path;
+  $('keyGoal').hidden = !path; $('keyOnv').hidden = !bars.some(b => b.p.u);
   const base = range === 'jaar' ? 'Uren per maand' : 'Uren per dag', show = e => {
     const i = e.target.dataset.i; if (i === undefined) return; const b = bars[i];
-    $('read').textContent = `${b.name}: ${b.v === undefined ? 'niet ingevuld' : L.fmt(b.v)}`;
+    $('read').textContent = `${b.name}: ${b.v === undefined ? 'niet ingevuld' : L.fmt(b.v)}${b.v ? ` (${partsText(b.p)})` : ''}`;
     $('chart').querySelectorAll('.hit').forEach(h => h.style.fill = h.dataset.i === i ? '#173a2b1a' : '');
   };
   $('read').textContent = base; $('chart').onclick = show; $('chart').onpointerover = show;
 }
 
 function render() {
-  for (const t of ['dag', 'kal', 'voort']) $('s-' + t).hidden = t !== tab;
+  for (const t of ['dag', 'voort', 'kal', 'set']) $('s-' + t).hidden = t !== tab;
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  tab === 'dag' ? renderDay() : tab === 'kal' ? renderCal() : renderProg();
+  tab === 'dag' ? (renderDay(), renderDraft()) : tab === 'kal' ? renderCal() : tab === 'voort' ? renderProg() : renderSet();
 }
-function go(t) { tab = t; render(); scrollTo(0, 0); }
+function go(t) { if (t !== 'dag') leave(); tab = t; render(); scrollTo(0, 0); }
 
-document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab === 'dag') day = now; go(b.dataset.tab); });
-document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
-  const n = +b.dataset.add, v = data.entries[day]; if (v === undefined && n < 0) return;
-  setDay(day, Math.max(0, Math.min(1440, (v || 0) + n))); renderDay();
-});
-$('inH').oninput = $('inM').oninput = onType;
-$('dPrev').onclick = () => { day = L.addDays(day, -1); renderDay(); };
-$('dNext').onclick = () => { if (day < now) { day = L.addDays(day, 1); renderDay(); } };
-$('dClear').onclick = () => { const k = day, v = data.entries[k]; setDay(k, undefined); renderDay(); toast('Dag leeggemaakt', 'Ongedaan maken', () => { setDay(k, v); render(); }); };
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab === 'dag') pickDay(now); go(b.dataset.tab); });
+$('dPrev').onclick = () => pickDay(L.addDays(day, -1));
+$('dNext').onclick = () => pickDay(L.addDays(day, 1));
+$('strip').onclick = e => { const b = e.target.closest('[data-go]'); if (b) pickDay(b.dataset.go); };
+$('rA').oninput = $('rO').oninput = e => { draft[e.target.dataset.f] = +e.target.value; renderDraft(); };
+document.querySelectorAll('button[data-f]').forEach(b => b.onclick = () => { const f = b.dataset.f; draft[f] = Math.max(0, Math.min(1440, draft[f] + +b.dataset.n)); renderDraft(); });
+$('chips').onclick = e => { const n = e.target.dataset.c; if (n) { draft.n = draft.n === n ? '' : n; $('inN').value = ''; renderDraft(); $('chips').querySelector(`[data-c="${CSS.escape(n)}"]`).focus({ preventScroll: true }); } };
+$('inN').oninput = e => { draft.n = e.target.value; renderDraft(); };
+$('inN').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('add').onclick = () => {
+  const d = draft, k = day, before = data.days[k], old = entries; newDraft(); $('inN').value = '';
+  if (commit(k, d)) { toast(celebrate(k, old) || (d.i === null ? `${L.fmt(d.a + d.o)} toegevoegd` : 'Aangepast'), 'Ongedaan maken', () => { newDraft(); setDay(k, before); }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+};
+$('cancel').onclick = () => { newDraft(); $('inN').value = ''; renderDraft(); };
+$('dList').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const k = day, before = data.days[k];
+  if ('zero' in b.dataset) return setDay(k, []);
+  if ('unzero' in b.dataset) return setDay(k, undefined);
+  if (b.dataset.e) { const i = +b.dataset.e, x = before[i]; draft = { i, n: x.n, a: x.a + x.u, o: x.o, was: x.u }; $('inN').value = ''; renderDraft(); return $('fTitle').scrollIntoView({ block: 'start' }); }
+  const list = before.filter((x, i) => i !== +b.dataset.x); if (draft.i !== null) newDraft();
+  setDay(k, list.length ? list : undefined); toast('Verwijderd', 'Ongedaan maken', () => { newDraft(); setDay(k, before); });
+};
 $('mPrev').onclick = () => { month = shiftMonth(month, -1); renderCal(); };
 $('mNext').onclick = () => { month = shiftMonth(month, 1); renderCal(); };
-$('cal').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; go('dag'); } };
+$('cal').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { pickDay(b.dataset.day); go('dag'); } };
 $('seg').onclick = e => { if (e.target.dataset.r) { range = e.target.dataset.r; anchor = now; renderProg(); } };
 $('pPrev').onclick = () => { anchor = L.addDays(span()[0], -1); renderProg(); };
 $('pNext').onclick = () => { anchor = L.addDays(span()[1], 1); renderProg(); };
@@ -276,7 +459,13 @@ $('setGoal').onchange = $('setStart').onchange = () => {
   const g = +$('setGoal').value, s = $('setStart').value;
   if (!Number.isInteger(g) || g < 1 || g > 8760) return $('setErr').textContent = 'Vul een doel in tussen 1 en 8760 uur.';
   if (!L.validDate(s)) return $('setErr').textContent = 'Kies een geldige startdatum.';
-  $('setErr').textContent = ''; data.settings = { goalHours: g, start: s }; if (save()) toast('Doel opgeslagen'); renderProg();
+  $('setErr').textContent = ''; data.settings = { ...data.settings, goalHours: g, start: s }; if (save()) toast('Doel opgeslagen'); renderSet();
+};
+$('setName').onchange = e => { data.settings.name = e.target.value.trim(); e.target.value = data.settings.name; if (save()) toast(data.settings.name ? `Hoi ${data.settings.name}!` : 'Naam weggehaald'); };
+$('setName').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('cats').onclick = e => {
+  const i = e.target.dataset.cat; if (i === undefined) return; const old = data.cats;
+  data.cats = old.filter((c, j) => j !== +i); save(); renderSet(); toast(`${old[i]} weggehaald`, 'Ongedaan maken', () => { data.cats = L.cleanCats([...old, ...data.cats]); save(); render(); });
 };
 $('exp').onclick = async () => {
   const f = new File([dump()], `buiten-backup-${now}.json`, { type: 'application/json' });
@@ -288,15 +477,15 @@ $('imp').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   let d; try { d = L.parseBackup(await f.text()); } catch (x) { return toast(x.message); }
-  const n = Object.keys(d.entries).length;
+  const n = Object.keys(d.days).length;
   if (!confirm(`Deze back-up heeft ${n} ingevulde dagen en vervangt alles wat nu in de app staat. Doorgaan?`)) return;
-  const old = data; data = d; if (!save()) { data = old; return; } render(); toast(`Back-up teruggezet: ${n} dagen`);
+  const old = data; data = d; if (!save()) { data = old; entries = L.totals(data.days); return; } newDraft(); render(); toast(`Back-up teruggezet: ${n} dagen`);
 };
 // Na middernacht of bij terugkeren naar de app: spring naar de nieuwe dag.
-function tick() { const t = today(); if (t === now) return; const follow = day === now; now = t; if (follow) day = now; month = now.slice(0, 7); anchor = now; render(); }
+function tick() { const t = today(); if (t === now) return; const follow = day === now && !draft.a && !draft.o && draft.i === null; now = t; if (follow) day = now; month = now.slice(0, 7); anchor = now; render(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); }); setInterval(tick, 30000);
 
-load(); render();
+load(); newDraft(); render();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
